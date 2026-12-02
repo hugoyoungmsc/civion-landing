@@ -12,6 +12,7 @@ Plain HTML/CSS — no build step, no framework, no server. Served by GitHub Page
 | `styles.css` | All styling |
 | `verification.html` | Public verification record (checks, sources, limits) |
 | `verification-report.html` | Published-comparison report (published / Civion / difference, explained deviations) |
+| `verification-report.pdf` | Detailed PDF: 17 worked examples with problem, reference, clauses, procedure, conclusion and verification (generated from `../Civion/docs/verification/benchmark-cases/`) |
 | `terms.html` | Terms of Service — simplified early-access policy |
 | `privacy.html` | Privacy Policy — simplified early-access policy |
 | `404.html` | 404 page |
