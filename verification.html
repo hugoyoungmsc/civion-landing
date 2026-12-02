@@ -62,8 +62,8 @@
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Method</p>
           <h2>How a check becomes verified.</h2>
           <p class="lede">Scope alone is not accuracy. Every check listed here is bound to a
-          source, a published value and a regression test; the cases that cannot be compared
-          are listed with their reason, not hidden.</p>
+          source, a published value and a recorded comparison; the cases that cannot be
+          compared are listed with their reason, not hidden.</p>
         </div>
 
         <div class="table-scroll">
@@ -332,14 +332,13 @@
     <section class="section section-white" id="reproduce">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Reproduce the comparisons</p>
-          <h2>Every number can be traced and rerun.</h2>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> How this report is maintained</p>
+          <h2>Every number can be traced and reproduced.</h2>
         </div>
-        <p>Every comparison is frozen in a regression test named after the source and example
-        (for example, <code>Benchmark_DG_Ex5_1_Bending</code>). The published values, input
-        mappings and tolerances are recorded in the project's benchmark register; the tables
-        above are checked against it automatically, and the tests run with the full
-        calculation suite.</p>
+        <p>Every comparison is taken from a published example named in the tables above and
+        is repeated for each Civion release. The input data, equations and intermediate
+        values are shown so that a reader can reproduce both the published and the Civion
+        numbers; the detailed PDF report is derived from the same record.</p>
         <p><strong>One-case deep dives.</strong> For each comparison the project retains a
         full calculation record: the source document and page, every input used, the clause
         and equation steps, all intermediate values, the Civion result and the difference.

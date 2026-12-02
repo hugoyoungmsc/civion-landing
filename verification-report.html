@@ -183,13 +183,12 @@
         <li><strong>B-24, source rounding.</strong> The ECP examples round intermediate values; the largest difference is 4.7 % (C90/105, N=10000 kN) and Civion is lower. The engine also deducts displaced concrete at the bars (−1.35 % on N_Rd,max).</li>
       </ul>
 
-      <h2>Reproduce the comparisons</h2>
+      <h2>How this report is maintained</h2>
 
-      <p>Every comparison is frozen in a regression test named after the source and example
-      (for example, <code>Benchmark_DG_Ex5_1_Bending</code>). The published values, input
-      mappings and tolerances are recorded in the project's benchmark register, and the
-      comparison tables above are checked against it automatically. The tests run in the
-      project's continuous integration with the full calculation suite.</p>
+      <p>Every comparison is taken from a published example named in the Source column and
+      is repeated for each Civion release. The input data, equations and intermediate
+      values are shown so that a reader can reproduce both the published and the Civion
+      numbers; the public verification page is derived from the same record.</p>
 
       <p><strong>One-case deep dives.</strong> For each comparison the project retains a
       full calculation record — the source document and page, every input used, the clause
