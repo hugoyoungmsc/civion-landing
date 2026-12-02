@@ -24,6 +24,7 @@
         <a href="index.html#how">How it works</a>
         <a href="index.html#report">The report</a>
         <a href="index.html#examples">Examples</a>
+        <a href="verification.html" aria-current="page">Verification</a>
         <a href="index.html#early-access">Early access</a>
       </nav>
       <a class="btn btn-small btn-accent" href="https://app.civion.cloud">Open the app</a>
@@ -33,7 +34,7 @@
   <main id="main" class="legal-wrap wrap">
     <article class="legal-card legal">
       <h1>Verification</h1>
-      <p class="legal-updated">Last updated: 26 November 2026</p>
+      <p class="legal-updated">Last updated: 2 December 2026</p>
 
       <p>Civion publishes what it checks, how each result was verified, and what it does
       not do. The calculation report carries the clause, equation and inputs behind every
@@ -62,11 +63,16 @@
           <tr><td>Per-part §7.3.2(2) minimum reinforcement (rect/I/T/box)</td><td>7.3.2(2)</td><td>Advisory; separate web/flange parts</td></tr>
         </tbody>
       </table>
-      <p class="verify-fine">340 automated tests, including the published worked examples in
-      blog posts #2, #7 and #8. The clause index was checked against the CEN English 2004
-      text on 17 November 2026. The T/box section routes and the §7.3.2(2) minimum-reinforcement
-      check are implemented and tested; an uncracked SLS section is reported as not
-      applicable.</p>
+      <p class="verify-fine">340 automated tests, including internal regression examples
+      (blog posts #2, #7 and #8 — not independent verification). The clause index was
+      checked against the CEN English 2004 text on 17 November 2026. The T/box section
+      routes and the §7.3.2(2) minimum-reinforcement check are implemented and tested; an
+      uncracked SLS section is reported as not applicable.</p>
+      <p class="verify-fine"><strong>Independent comparisons:</strong> 8 cases — 5 column
+      checks and 3 shared calculator checks — against the JRC EUR 26566 worked examples,
+      the ICE Designers' Guides and the ECP 2008 worked examples. See the
+      <a href="verification-report.html">detailed comparison report</a>. Four checks in
+      this record have no comparable published case; the reasons are recorded there.</p>
 
       <h2>EC2 Beam Designer</h2>
       <p>Simply supported and 2–3 span continuous rectangular and flanged T beams under
@@ -88,12 +94,16 @@
           <tr><td>Reinforcement suggestions</td><td>—</td><td>Deterministic single-row layout and link-spacing search</td></tr>
         </tbody>
       </table>
-      <p class="verify-fine">116 automated tests, including the published worked examples in
-      blog posts #1, #3, #5 and #6, the point-load, direct-action and deflection
-      boundary cases, and the continuous-beam analysis, hogging and envelope cases.
-      The flanged-T crack-width and §7.3.2(2) checks are implemented and tested; the
-      §7.3.2(2) verdict is advisory and an uncracked SLS section is reported as not
-      applicable.</p>
+      <p class="verify-fine">116 automated tests, including internal regression examples
+      (blog posts #1, #3, #5 and #6 — not independent verification), the point-load,
+      direct-action and deflection boundary cases, and the continuous-beam analysis,
+      hogging and envelope cases. The flanged-T crack-width and §7.3.2(2) checks are
+      implemented and tested; the §7.3.2(2) verdict is advisory and an uncracked SLS
+      section is reported as not applicable.</p>
+      <p class="verify-fine"><strong>Independent comparisons:</strong> 7 cases — 4 beam
+      checks and 3 shared calculator checks — against the same sources. See the
+      <a href="verification-report.html">detailed comparison report</a>. Four checks in
+      this record have no comparable published case; the reasons are recorded there.</p>
 
       <h2>EC2 Slab Designer</h2>
       <p>One-way solid slabs on a 1000 mm design strip: simply supported and 2–3 span
@@ -128,12 +138,18 @@
       slabs without beams, point loads on flat slabs, drops and column heads are not
       covered. The §7.3.2(2) verdict is advisory and an uncracked SLS section is
       reported as not applicable.</p>
+      <p class="verify-fine"><strong>Independent comparisons:</strong> 8 cases — 5 slab
+      checks and 3 shared calculator checks — including the JRC EUR 26566 punching and
+      one-way examples and the ICE Designers' Guide Examples 6.2 and 6.3. See the
+      <a href="verification-report.html">detailed comparison report</a>. Three slab checks
+      have no comparable published case; the reasons are recorded there.</p>
 
       <h2>Verification sources</h2>
       <ul>
         <li>EN 1992-1-1:2004, the governing code text.</li>
-        <li>The ICE <em>Designers' Guide to EN 1992-1-1 and EN 1992-1-2</em>.</li>
-        <li>The blog's worked examples, each with a clause-by-clause verification record and a free workbook. Check the method there before trusting the tool.</li>
+        <li>The ICE <em>Designers' Guide to EN 1992-1-1 and EN 1992-1-2</em> and <em>EN 1992-2</em>.</li>
+        <li>The European Commission JRC EUR 26566 EN (2014) worked examples and the European Concrete Platform's <em>Commentary and Worked Examples to EN 1992-1-1</em> (2008).</li>
+        <li>The <a href="verification-report.html">comparison report</a> tabulates the published value, the Civion value and the difference for every compared check. The blog's worked examples are internal regression cases, not independent verification.</li>
       </ul>
 
       <h2>Not covered yet</h2>
