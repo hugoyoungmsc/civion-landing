@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Verification report — Civion</title>
   <!-- Canonical source: ../Civion/docs/verification/*.md — update both in the same change. -->
-  <meta name="description" content="Civion verification report: 17 published comparison cases against the JRC, ICE Designers' Guide and European Concrete Platform worked examples, with every difference explained, plus the checks without a comparable published case.">
+  <meta name="description" content="Civion verification report: 19 published comparison cases against the JRC, ICE Designers' Guide and European Concrete Platform worked examples, with every difference explained, plus the checks without a comparable published case.">
   <link rel="canonical" href="https://civion.cloud/verification.html">
   <meta name="theme-color" content="#0d2137">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -43,7 +43,7 @@
           <a href="verification-report.html">here</a>. Last updated: 4 December 2026.</p>
         </div>
         <div class="verify-stats">
-          <div class="verify-stat"><strong>17</strong><span>comparable cases</span></div>
+          <div class="verify-stat"><strong>19</strong><span>comparable cases</span></div>
           <div class="verify-stat"><strong>~40</strong><span>published quantities</span></div>
           <div class="verify-stat"><strong>6</strong><span>reference sources</span></div>
           <div class="verify-stat"><strong>7</strong><span>checks with a recorded rationale</span></div>
@@ -111,6 +111,7 @@
               <tr><td>S4</td><td>European Commission JRC, <em>Eurocode 2: Background &amp; Applications — Design of Concrete Buildings — Worked examples</em>, EUR 26566 EN</td><td>2014, doi:10.2788/35386</td><td>Primary JRC worked examples</td></tr>
               <tr><td>S5</td><td>European Concrete Platform, <em>Commentary and Worked Examples to EN 1992-1-1</em> (ed. J.-P. Jacobs)</td><td>May 2008, rev A 31-03-2017</td><td>Primary European worked examples</td></tr>
               <tr><td>S6</td><td>EurocodeApplied, <em>Quality Assurance &amp; Verification</em></td><td>10 Nov 2026</td><td>Supporting evidence and format benchmark only</td></tr>
+              <tr><td>S7</td><td><em>Commentary and worked example of a two-span bridge</em> (CBDG)</td><td>—</td><td>Primary UK worked example (interface shear §6.2.5)</td></tr>
             </tbody>
           </table>
         </div>
@@ -122,8 +123,8 @@
         <div class="section-head">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Verification · Column</p>
           <h2>EC2 Column Designer</h2>
-          <p class="lede">8 comparable cases (5 column checks and 3 shared calculator
-          checks) and 351 automated tests. Four checks have no comparable published case;
+          <p class="lede">9 comparable cases (5 column checks, 3 shared calculator checks
+          and detailing) and 351 automated tests. Three checks have no comparable published case;
           their rationale is at the foot of the page.</p>
         </div>
 
@@ -180,8 +181,9 @@
         <div class="section-head">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Verification · Beam</p>
           <h2>EC2 Beam Designer</h2>
-          <p class="lede">7 comparable cases (4 beam checks and 3 shared calculator checks)
-          and 121 automated tests. Four checks have no comparable published case.</p>
+          <p class="lede">9 comparable cases (4 beam checks, 3 shared calculator checks,
+          interface shear and detailing) and 122 automated tests. Two checks have no
+          comparable published case.</p>
         </div>
 
         <h3>Checks covered</h3>
@@ -219,6 +221,8 @@
               <tr><td>B-11</td><td>Flanged T bending</td><td>JRC §3.2.3.1 beam B midspan</td><td>A_s=1108 mm²</td><td>1102.2 mm²</td><td>−0.5 %</td><td>K — the ≈11 mm block lies in the flange; the source's effective-width rule differs from §5.3.2.1</td></tr>
               <tr><td>B-12</td><td>Shear</td><td>DG Ex 6.1</td><td>V_Rd,c=40.8 kN; s_max=244 mm; (A_sw/s)_min=0.131; chart A_sw/s=0.75</td><td>40.87 kN; 243.75 mm; 0.1315; 0.681</td><td>+0.2 %; −0.1 %; +0.3 %; −9.2 % on A_sw/s</td><td>K — the variable-angle truss selects θ=25.6° (cot θ=2.09) where the guide's chart uses cot θ=2.5; both satisfy §6.2.3</td></tr>
               <tr><td>B-14</td><td>Crack width</td><td>ECP Ex 7.3</td><td>σ_s=234 MPa; w_k=0.184 mm</td><td>225.8 MPa; 0.195 mm</td><td>−3.5 %; +5.9 %</td><td>K — the module uses α_e=E_s/E_cm≈6.1, ignores the compression bars, and uses c = 40 mm (cover to longitudinal bars); both within 10 %</td></tr>
+              <tr><td>B-15</td><td>Interface shear §6.2.5</td><td>CBDG two-span bridge §10.3.3</td><td>v_Edi=2.50 MPa; c=0.25, μ=0.6, f_ctd=1.5 MPa, f_cd=23 MPa, ν=0.52, f_yd=435 MPa; cap 6.0 MPa; ρ=0.010</td><td>2.5016 MPa; c=0.20 (Smooth); 1.467 MPa; 23.3 MPa; 0.516; cap 6.02 MPa; v_Rdi=2.903 MPa</td><td>v_Edi +0.1 %; v_Rdi −2.7 % vs the source's implied 2.985</td><td>K — the source's c=0.25/μ=0.6 are not CEN Table 6.3 values; mapped to Smooth (c=0.20, μ=0.6). v_Rdi is conservative at the source's steel; the required ρ at the same demand is 0.85 % against the sheet's adopted 1.0 %</td></tr>
+              <tr><td>B-23</td><td>Detailing §9.x (beam and slab)</td><td>JRC §4.2.2.1 beam A2–B2–C2; §4.2.3.1 slab AB12</td><td>A_s,min=118/518 mm²; (A_sw/s)_min=0.20 mm²/mm; s_l,max=266 mm; slab A_s,min=176 mm²/m; A_s,max=7,200 mm²/m</td><td>118.0/519.4 mm²; 200 mm²/m; 265.5 mm; 176.1 mm²/m; 7,200 mm²/m</td><td>≤0.3 %; 0 %; −0.2 %; +0.1 %; 0 %</td><td>K — the source rounds A_s,min (0.00133 coefficient); the hogging b_t=1100 mm is mapped as b_eff=1100 mm (§9.2.1.1(1) Note 2). Column §9.5.2/§9.5.3 rules have no numeric example in Ch. 4 and remain covered by internal tests</td></tr>
             </tbody>
           </table>
         </div>
@@ -233,8 +237,8 @@
         <div class="section-head">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Verification · Slab</p>
           <h2>EC2 Slab Designer</h2>
-          <p class="lede">8 comparable cases (5 slab checks and 3 shared calculator checks)
-          and 55 automated tests. Three checks have no comparable published case.</p>
+          <p class="lede">9 comparable cases (5 slab checks, 3 shared calculator checks
+          and detailing) and 56 automated tests. Two checks have no comparable published case.</p>
         </div>
 
         <h3>Checks covered</h3>
@@ -323,10 +327,8 @@
           <li><strong>B-08 — Column shear §6.2.</strong> The held shear examples (ECP 6.4/6.5) are beams without axial force; the column route includes σ_cp. Covered by the shear hand-check tests.</li>
           <li><strong>B-09 — Column crack width §7.3.4.</strong> The held crack-width examples (ECP 7.3 beam, JRC §3.3.2.1 slab) are N=0; the same check is benchmarked for beams through B-14.</li>
           <li><strong>B-13 — Beam deflection §7.4.2.</strong> The held deformation examples verify §7.4.3 by integration; Civion uses the simplified span/depth route.</li>
-          <li><strong>B-15 — Interface shear §6.2.5.</strong> The only published example found is a SOFiSTiK verification case that is not held; citing it second-hand would not meet the evidence standard.</li>
           <li><strong>B-21 — Slab crack width §7.3.4.</strong> The JRC example is a 50 mm ribbed-slab topping below the module's 60 mm minimum and outside the solid/flat-slab scope; the same check is benchmarked through B-14.</li>
           <li><strong>B-22 — §7.3.2(2) minimum reinforcement.</strong> The ECP example derives k_c from an uncracked stress distribution, outside the §7.3.2(2) rules the module implements. Covered by the per-part hand checks.</li>
-          <li><strong>B-23 — Detailing §9.x.</strong> JRC EUR 26566 Chapter 4 contains held worked §9 detailing examples; a frozen benchmark mapping of the module's table rules is outstanding. The rules are covered by boundary tests.</li>
         </ul>
       </div>
     </section>
