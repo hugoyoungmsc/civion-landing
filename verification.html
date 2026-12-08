@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Verification report — Civion</title>
   <!-- Canonical source: ../Civion/docs/verification/*.md — update both in the same change. -->
-  <meta name="description" content="Civion verification report: 19 published comparison cases against the JRC, ICE Designers' Guide and European Concrete Platform worked examples, with every difference explained, plus the checks without a comparable published case.">
+  <meta name="description" content="Civion verification report: 20 published comparison cases against the JRC, ICE Designers' Guide and European Concrete Platform worked examples, with every difference explained, plus the checks without a comparable published case.">
   <link rel="canonical" href="https://civion.cloud/verification.html">
   <meta name="theme-color" content="#0d2137">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -40,13 +40,13 @@
           <p class="lede">For each EC2 check, a value published by an independent authority,
           the Civion value, the difference, and a comment wherever the methods differ. This
           page is the full report; the print-friendly version is
-          <a href="verification-report.html">here</a>. Last updated: 4 December 2026.</p>
+          <a href="verification-report.html">here</a>. Last updated: 7 December 2026.</p>
         </div>
         <div class="verify-stats">
-          <div class="verify-stat"><strong>19</strong><span>comparable cases</span></div>
-          <div class="verify-stat"><strong>~40</strong><span>published quantities</span></div>
-          <div class="verify-stat"><strong>6</strong><span>reference sources</span></div>
-          <div class="verify-stat"><strong>7</strong><span>checks with a recorded rationale</span></div>
+          <div class="verify-stat"><strong>20</strong><span>comparable cases</span></div>
+          <div class="verify-stat"><strong>20</strong><span>comparable benchmark cases</span></div>
+          <div class="verify-stat"><strong>7</strong><span>reference sources</span></div>
+          <div class="verify-stat"><strong>4</strong><span>checks with a recorded rationale</span></div>
         </div>
         <div class="hero-actions verify-actions">
           <a class="btn btn-accent" href="verification-report.pdf" download>Download the detailed PDF report</a>
@@ -61,8 +61,8 @@
         <div class="section-head">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Method</p>
           <h2>How a check becomes verified.</h2>
-          <p class="lede">Scope alone is not accuracy. Every check listed here is bound to a
-          source, a published value and a recorded comparison; the cases that cannot be
+          <p class="lede">Scope alone is not accuracy. Every benchmark comparison is bound to a
+          source, a published value and a recorded case; the checks that cannot be
           compared are listed with their reason, not hidden.</p>
         </div>
 
@@ -124,7 +124,7 @@
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Verification · Column</p>
           <h2>EC2 Column Designer</h2>
           <p class="lede">9 comparable cases (5 column checks, 3 shared calculator checks
-          and detailing) and 351 automated tests. Three checks have no comparable published case;
+          and detailing) and 368 automated tests. Three checks have no comparable published case;
           their rationale is at the foot of the page.</p>
         </div>
 
@@ -158,14 +158,14 @@
               <tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Source / case</th><th scope="col">Published</th><th scope="col">Civion</th><th scope="col">Difference</th><th scope="col">Status / comment</th></tr>
             </thead>
             <tbody>
-              <tr><td>B-01</td><td>Creep Annex B</td><td>DG EN 1992-2 Ex 3.1-1</td><td>φ(∞,30)=1.31</td><td>1.319</td><td>+0.7 %</td><td>C — the guide rounds each factor before multiplying</td></tr>
+              <tr><td>B-01</td><td>Creep Annex B</td><td>DG EN 1992-2 Ex 3.1-1</td><td>φ(∞,30)=1.31</td><td>1.306</td><td>−0.3 %</td><td>C — φ0 = 1.319; the guide rounds each factor before multiplying</td></tr>
               <tr><td>B-02</td><td>Nominal cover §4.4.1</td><td>DG EN 1992-2 Ex 4.4-1</td><td>c_nom=35 mm</td><td>35 mm</td><td>0 %</td><td>C</td></tr>
               <tr><td>B-03</td><td>Mandrel §8.3</td><td>DG EN 1992-1-1 Table 10.1</td><td>40-cell φ_m/φ grid</td><td>39 cells within 0.11φ; one cell 7.18φ</td><td>one source cell 7.0 vs 7.18 (2.5 %)</td><td>K — the single cell is a typographical inconsistency in the source; all other cells agree</td></tr>
               <tr><td>B-04</td><td>Slenderness §5.8.3</td><td>JRC §3.2.2.4 Column B2</td><td>λ printed 22.5; λ_lim=11.5</td><td>λ=21.45 (3.46·l₀/h); λ_lim=11.51</td><td>λ −4.7 % vs the printed value; λ_lim +0.1 %</td><td>K — the printed λ is an arithmetic slip in the source; the chart-read A_s is not reproducible (Civion M_Rd ≈308 kNm vs 214.82) and is not published as a pass</td></tr>
               <tr><td>B-05</td><td>Second order §5.8.8</td><td>DG Ex 7.1</td><td>λ=65.5, λ_lim=45.15, M0e=32, e_i=14.2, M0Ed=53.3, Kφ=1.06, e2=65.8K_r</td><td>65.47, 45.16, 32.0, 14.18, 53.26, 1.055, 65.84</td><td>≤0.5 %</td><td>K — formula-parity quantities; the guide uses c=10 and a chart K_r; the final A_s and M_Ed are chart-read</td></tr>
               <tr><td>B-06</td><td>Biaxial §5.8.9</td><td>DG Ex 5.4</td><td>N_Rd=4794; n=0.417; a=1.264; Eq (5.39)=1.02</td><td>4793.9; 0.4172; 1.2643; 1.0159</td><td>≤0.1 % (N_Rd/n/a); −0.4 % (Eq 5.39)</td><td>K — the guide capacities 331.2/219 are test inputs; the criterion is verified, the capacity solver is not</td></tr>
               <tr><td>B-07</td><td>SLS stress §7.2</td><td>DG Ex 8.1 (T section)</td><td>σ_c=4.83 MPa; σ_s=104 MPa</td><td>4.76 MPa; 104.2 MPa</td><td>−1.5 %; +0.1 %</td><td>K — φ_ef set so α_e=15 as in the guide</td></tr>
-              <tr><td>B-24</td><td>ULS rectangular P–M</td><td>ECP Ex 6.1 (C30/37)</td><td>M_Rd=2031/2524/2606/1000 at N=600/2000/5000/10000; N_Rd,max=12410</td><td>2036/2509/2549/1009; 12243</td><td>+0.2/−0.6/−2.2/+0.9 %; −1.35 %</td><td>K — source hand-rounding; the engine deducts displaced concrete at the bars</td></tr>
+              <tr><td>B-24</td><td>ULS rectangular P–M</td><td>ECP Ex 6.1 (C30/37)</td><td>M_Rd=2031/2524/2606/1000 at N=600/2000/5000/10000; N_Rd,max=12410</td><td>2036/2509/2549/1009; 12243</td><td>+0.2/−0.6/−2.2/+0.9 %; −1.35 %</td><td>K — the engine deducts displaced concrete at the bars (frozen points 0.2–4.7 % below the source, conservative); the source's rounded x values are not frozen</td></tr>
               <tr><td>B-24</td><td>ULS rectangular P–M</td><td>ECP Ex 6.2 (C90/105)</td><td>M_Rd=4194/5403/5514 at N=1500/5000/10000</td><td>4184/5325/5255</td><td>−0.2/−1.4/−4.7 %</td><td>K — Civion is lower (conservative); the difference is the engine's bar-concrete deduction, not source rounding</td></tr>
             </tbody>
           </table>
@@ -182,7 +182,7 @@
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Verification · Beam</p>
           <h2>EC2 Beam Designer</h2>
           <p class="lede">9 comparable cases (4 beam checks, 3 shared calculator checks,
-          interface shear and detailing) and 122 automated tests. Two checks have no
+          interface shear and detailing) and 128 automated tests. Two checks have no
           comparable published case.</p>
         </div>
 
@@ -214,15 +214,15 @@
               <tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Source / case</th><th scope="col">Published</th><th scope="col">Civion</th><th scope="col">Difference</th><th scope="col">Status / comment</th></tr>
             </thead>
             <tbody>
-              <tr><td>B-01</td><td>Creep Annex B</td><td>DG EN 1992-2 Ex 3.1-1</td><td>φ(∞,30)=1.31</td><td>1.319</td><td>+0.7 %</td><td>C — shared calculator</td></tr>
+              <tr><td>B-01</td><td>Creep Annex B</td><td>DG EN 1992-2 Ex 3.1-1</td><td>φ(∞,30)=1.31</td><td>1.306</td><td>−0.3 %</td><td>C — φ0 = 1.319; shared calculator</td></tr>
               <tr><td>B-02</td><td>Nominal cover §4.4.1</td><td>DG EN 1992-2 Ex 4.4-1</td><td>c_nom=35 mm</td><td>35 mm</td><td>0 %</td><td>C — shared calculator</td></tr>
               <tr><td>B-03</td><td>Mandrel §8.3</td><td>DG EN 1992-1-1 Table 10.1</td><td>40-cell grid</td><td>39 cells within 0.11φ</td><td>one source cell 7.0 vs 7.18</td><td>K — library Eq (8.1) used only by its test; the beam uses Table 8.1N only</td></tr>
               <tr><td>B-10</td><td>Bending</td><td>DG Ex 5.1</td><td>A_s=663 mm²</td><td>663.4 mm²</td><td>+0.06 %</td><td>C</td></tr>
               <tr><td>B-11</td><td>Flanged T bending</td><td>JRC §3.2.3.1 beam B midspan</td><td>A_s=1108 mm²</td><td>1102.2 mm²</td><td>−0.5 %</td><td>K — the ≈11 mm block lies in the flange; the source's effective-width rule differs from §5.3.2.1</td></tr>
               <tr><td>B-12</td><td>Shear</td><td>DG Ex 6.1</td><td>V_Rd,c=40.8 kN; s_max=244 mm; (A_sw/s)_min=0.131; chart A_sw/s=0.75</td><td>40.87 kN; 243.75 mm; 0.1315; 0.681</td><td>+0.2 %; −0.1 %; +0.3 %; −9.2 % on A_sw/s</td><td>K — the variable-angle truss selects θ=25.6° (cot θ=2.09) where the guide's chart uses cot θ=2.5; both satisfy §6.2.3</td></tr>
               <tr><td>B-14</td><td>Crack width</td><td>ECP Ex 7.3</td><td>σ_s=234 MPa; w_k=0.184 mm</td><td>225.8 MPa; 0.195 mm</td><td>−3.5 %; +5.9 %</td><td>K — the module uses α_e=E_s/E_cm≈6.1, ignores the compression bars, and uses c = 40 mm (cover to longitudinal bars); both within 10 %</td></tr>
-              <tr><td>B-15</td><td>Interface shear §6.2.5</td><td>CBDG two-span bridge §10.3.3</td><td>v_Edi=2.50 MPa; c=0.25, μ=0.6, f_ctd=1.5 MPa, f_cd=23 MPa, ν=0.52, f_yd=435 MPa; cap 6.0 MPa; ρ=0.010</td><td>2.5016 MPa; c=0.20 (Smooth); 1.467 MPa; 23.3 MPa; 0.516; cap 6.02 MPa; v_Rdi=2.903 MPa</td><td>v_Edi +0.1 %; v_Rdi −2.7 % vs the source's implied 2.985</td><td>K — the source's c=0.25/μ=0.6 are not CEN Table 6.3 values; mapped to Smooth (c=0.20, μ=0.6). v_Rdi is conservative at the source's steel; the required ρ at the same demand is 0.85 % against the sheet's adopted 1.0 %</td></tr>
-              <tr><td>B-23</td><td>Detailing §9.x (beam and slab)</td><td>JRC §4.2.2.1 beam A2–B2–C2; §4.2.3.1 slab AB12</td><td>A_s,min=118/518 mm²; (A_sw/s)_min=0.20 mm²/mm; s_l,max=266 mm; slab A_s,min=176 mm²/m; A_s,max=7,200 mm²/m</td><td>118.0/519.4 mm²; 200 mm²/m; 265.5 mm; 176.1 mm²/m; 7,200 mm²/m</td><td>≤0.3 %; 0 %; −0.2 %; +0.1 %; 0 %</td><td>K — the source rounds A_s,min (0.00133 coefficient); the hogging b_t=1100 mm is mapped as b_eff=1100 mm (§9.2.1.1(1) Note 2). Column §9.5.2/§9.5.3 rules have no numeric example in Ch. 4 and remain covered by internal tests</td></tr>
+              <tr><td>B-15</td><td>Interface shear §6.2.5</td><td>CBDG two-span bridge §10.3.3</td><td>v_Edi=2.50 MPa; c=0.25, μ=0.6, f_ctd=1.5 MPa, f_cd=23 MPa, ν=0.52, f_yd=435 MPa; cap 6.0 MPa; ρ=0.010</td><td>2.5016 MPa; c=0.20 (Smooth); 1.467 MPa; 23.3 MPa; 0.516; cap 6.02 MPa; v_Rdi=2.903 MPa</td><td>v_Edi +0.1 %; v_Rdi −2.7 % vs the source's implied 2.985</td><td>K — the source's c=0.25/μ=0.6 are not CEN Table 6.3 values; mapped to Smooth (c=0.20, μ=0.6). v_Rdi is conservative at the source's steel; the required ρ at the same demand is 0.85 % against the sheet's adopted 1.0 % (−15 %, non-conservative relative to that calibration; the CEN Smooth mapping is the basis)</td></tr>
+              <tr><td>B-23</td><td>Detailing §9.x (beam, slab and column)</td><td>JRC §4.2.2.1 beam A2–B2–C2; §4.2.3.1 slab AB12</td><td>A_s,min=118/518 mm²; (A_sw/s)_min=0.20 mm²/mm; s_l,max=266 mm; slab A_s,min=176 mm²/m; A_s,max=7,200 mm²/m</td><td>118.0/519.4 mm²; 200 mm²/m; 265.5 mm; 176.1 mm²/m; 7,200 mm²/m</td><td>≤0.3 %; 0 %; −0.2 %; +0.1 %; 0 %</td><td>K — the source rounds A_s,min (0.00133 coefficient); the hogging b_t=1100 mm is mapped as b_eff=1100 mm (§9.2.1.1(1) Note 2). Column B2's numeric values (§4.2.4.1: φmin 8 mm, A_s,min max(0.23N_Ed, 500) mm², A_s,max 10,000 mm², φt,min 6 mm, s_t,max min(20φlong, b_min, 400 mm)) are recorded and covered by internal detailing tests</td></tr>
             </tbody>
           </table>
         </div>
@@ -237,8 +237,8 @@
         <div class="section-head">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Verification · Slab</p>
           <h2>EC2 Slab Designer</h2>
-          <p class="lede">9 comparable cases (5 slab checks, 3 shared calculator checks
-          and detailing) and 56 automated tests. Two checks have no comparable published case.</p>
+          <p class="lede">10 comparable cases (6 slab checks, 3 shared calculator checks
+          and detailing) and 61 automated tests. One check has no comparable published case.</p>
         </div>
 
         <h3>Checks covered</h3>
@@ -249,6 +249,7 @@
             </thead>
             <tbody>
               <tr><td>Bending</td><td>6.1</td><td>§3.1.7(3) block; A_s,req and M_Rd per metre</td></tr>
+              <tr><td>Cover</td><td>4.4.1</td><td>Exposure/structural class + Δc_dev; a cover FAIL enters the verdict (2026-12-04)</td></tr>
               <tr><td>Minimum / maximum steel</td><td>9.2.1.1 via 9.3.1.1</td><td>A_s,min = max(0.26 f_ctm/f_yk, 0.0013) b_t d; A_s,max = 0.04 A_c</td></tr>
               <tr><td>Shear without links</td><td>6.2.2</td><td>V_Rd,c only; a section needing links is reported as not covered</td></tr>
               <tr><td>Crack width</td><td>7.3.2 / 7.3.4</td><td>Eqs (7.8)–(7.14), CEN spacing route</td></tr>
@@ -256,7 +257,7 @@
               <tr><td>Deflection</td><td>7.4.2</td><td>Span/depth limits, Eqs (7.16a/b), (7.17); K from Table 7.4N</td></tr>
               <tr><td>Slab detailing</td><td>9.3.1.1</td><td>Secondary ≥ 20% of principal; spacing 3h ≤ 400 mm / 3.5h ≤ 450 mm (local 2h ≤ 250 mm / 3h ≤ 400 mm)</td></tr>
               <tr><td>Continuous analysis</td><td>5.1–5.4</td><td>2–3 span three-moment analysis; pattern envelope</td></tr>
-              <tr><td>Flat-slab analysis</td><td>—</td><td>Continuous-beam strip on rigid supports (ICE Designers' Guide method); panel moments split using the Table 3.7 ranges, with 70/30 and 60/40 as the selected constants</td></tr>
+              <tr><td>Flat-slab analysis</td><td>—</td><td>Continuous-beam strip on rigid simple supports (not the full ICE §3.8.3 equivalent frame); panel moments split using the Table 3.7 ranges, with 70/30 and 60/40 as the selected constants</td></tr>
               <tr><td>Punching shear</td><td>6.4.2–6.4.5</td><td>u1 at 2d for interior/edge/corner columns; circular interior only (circular edge/corner columns not covered); β = 1.15 / 1.4 / 1.5 (§6.4.3(6) recommended); v_Rd,c Eq (6.47); links Eq (6.52); u_out Eq (6.54)</td></tr>
               <tr><td>Punching detailing</td><td>9.4.3</td><td>≥ 2 link perimeters; s_r ≤ 0.75d; first link ≤ d/2; tangential ≤ 1.5d; A_sw,min Eq (9.11)</td></tr>
               <tr><td>Flat-slab top steel</td><td>9.4.1(2)</td><td>0.5A_t within 0.125 × panel width each side of the column</td></tr>
@@ -272,14 +273,15 @@
               <tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Source / case</th><th scope="col">Published</th><th scope="col">Civion</th><th scope="col">Difference</th><th scope="col">Status / comment</th></tr>
             </thead>
             <tbody>
-              <tr><td>B-01</td><td>Creep Annex B</td><td>DG EN 1992-2 Ex 3.1-1</td><td>φ(∞,30)=1.31</td><td>1.319</td><td>+0.7 %</td><td>C — shared calculator</td></tr>
+              <tr><td>B-01</td><td>Creep Annex B</td><td>DG EN 1992-2 Ex 3.1-1</td><td>φ(∞,30)=1.31</td><td>1.306</td><td>−0.3 %</td><td>C — φ0 = 1.319; shared calculator</td></tr>
               <tr><td>B-02</td><td>Nominal cover §4.4.1</td><td>DG EN 1992-2 Ex 4.4-1</td><td>c_nom=35 mm</td><td>35 mm</td><td>0 %</td><td>C — shared calculator</td></tr>
               <tr><td>B-03</td><td>Mandrel §8.3</td><td>DG EN 1992-1-1 Table 10.1</td><td>40-cell grid</td><td>39 cells within 0.11φ</td><td>one source cell 7.0 vs 7.18</td><td>K — library Eq (8.1) used only by its test; the beam uses Table 8.1N only</td></tr>
               <tr><td>B-16</td><td>Punching, interior</td><td>DG Ex 6.2</td><td>u1=3825 mm; v_Rd,c=0.684 MPa</td><td>3825 mm; 0.684 MPa</td><td>0 %</td><td>C</td></tr>
-              <tr><td>B-17</td><td>Punching with links</td><td>DG Ex 6.3</td><td>β=1.12; v_Ed=0.91 MPa; u_outer=5,090 mm; A_s,tot=674 mm² (zone total); 3 perimeters at 150 mm; f_ywd=435 MPa</td><td>A_sw=522 mm² per perimeter (module β=1.15); 491 at β=1.12; A_sw,min=24.5 mm²/leg; u_out=5,090/5,231 mm; s_r=144.75 mm; f_ywd,eff=298.25 MPa; ρ_l on top steel</td><td>route difference</td><td>K — §9.4.3(1) caps s_r at 144.75 mm and §6.4.5(1) caps f_ywd,eff at 298.25 MPa; the guide's 150 mm/435 MPa exceed the caps, not the number of perimeters</td></tr>
+              <tr><td>B-17</td><td>Punching with links</td><td>DG Ex 6.3</td><td>β=1.12; v_Ed=0.91 MPa; u_outer=5,090 mm; A_s,tot=674 mm² (zone total); 3 perimeters at 125/250/375 mm (table; prose says 150); f_ywd=435 MPa</td><td>A_sw=522 mm² per perimeter (module β=1.15); 491 at β=1.12; A_sw,min=24.5 mm²/leg; u_out=5,094/5,231 mm; s_r=144.75 mm; f_ywd,eff=298.25 MPa; ρ_l on top steel</td><td>route difference</td><td>K — §9.4.3(1) caps s_r at 144.75 mm and §6.4.5(1) caps f_ywd,eff at 298.25 MPa; the guide's first link at 0.65d and 435 MPa exceed the caps; the table's 125 mm spacing complies</td></tr>
               <tr><td>B-18</td><td>Punching, JRC B2</td><td>JRC §3.2.2.3</td><td>v_Ed=2.47; v_Rd,max=3.6; u1=4061; v_Ed=1.22; v_Rd,c=0.66; f_ywd,eff=291; A_sw=830; u_out=7490; s_r=123; 6 link perimeters (82–697 mm)</td><td>2.47; 3.6; 4061; 1.217; 0.659; 291; 827.4; 7501; 123; 6 perimeters</td><td>≤2 %</td><td>K — calibrated input: cover 38 mm reproduces the layered mean d=164; the test asserts the 6-perimeter layout</td></tr>
-              <tr><td>B-19</td><td>One-way bending</td><td>JRC §3.2.3.2</td><td>A_s=472 mm²/m (C25/30, α_cc=1.0)</td><td>472.1 mm²/m (C30/37, α_cc=0.85 mapping)</td><td>+0.02 %</td><td>C — solver-level input; the 472 match is a cancellation of the concrete-strength and steel-stress changes</td></tr>
+              <tr><td>B-19</td><td>One-way bending</td><td>JRC §3.2.3.2</td><td>A_s=472 mm²/m (C25/30, α_cc=1.0)</td><td>472.1 mm²/m (C30/37, α_cc=0.85 mapping)</td><td>+0.02 %</td><td>K — solver-level input; the 472 match is a cancellation of the concrete-strength and steel-stress changes</td></tr>
               <tr><td>B-20</td><td>Deflection §7.4.2</td><td>JRC §3.3.1.3</td><td>l/d limit 26.4; σ_s-adjusted 33.9; actual 5,775/144 = 40.1</td><td>26.43; not implemented; 6,000/150 = 40.0</td><td>+0.1 %; −0.25 %</td><td>K — the base limit is compared; the module does not apply the 310/σ_s increase. The module mapping uses d=150/span 6,000; the actual-ratio agreement is a mapping coincidence</td></tr>
+              <tr><td>B-21</td><td>Crack width §7.3.4</td><td>ECP Ex 7.5</td><td>w_k=0.306/0.213/0.120 mm at A_s=5310/6903/9558 mm²</td><td>0.3189/0.2234/0.1470 mm</td><td>+4.2/+4.9/+22.5 % (Civion higher, conservative)</td><td>K — α_e = E_s/E_cm = 5.95 vs the source's 15; the third case's 1593 mm² compression bars are ignored</td></tr>
             </tbody>
           </table>
         </div>
@@ -300,16 +302,16 @@
         </div>
         <ul>
           <li><strong>B-03, one table cell.</strong> The guide prints 7.0φ where its own Eq (8.1) gives 7.18φ; the other 39 cells agree within 0.11φ. Treated as a typographical inconsistency.</li>
-          <li><strong>B-04, chart-read steel.</strong> The JRC prints λ=22.5 where 3.46·l₀/h gives 21.45, and its chart-read A_s is not reproducible from the source arithmetic (Civion M_Rd is 43 % higher). The P–M check is instead benchmarked against ECP Examples 6.1/6.2, which match within 2 %.</li>
+          <li><strong>B-04, chart-read steel.</strong> The JRC prints λ=22.5 where 3.46·l₀/h gives 21.45, and its chart-read A_s is not reproducible from the source arithmetic (Civion M_Rd is 43 % higher). The P–M check is instead benchmarked against ECP Examples 6.1/6.2, which match within 2 % for Ex 6.1 and up to 4.7 % for Ex 6.2 (C90/105, Civion lower).</li>
           <li><strong>B-05, curvature distribution.</strong> The guide uses c=10 and a chart K_r; a single entered moment is treated as constant (c=8) by the engine, which is conservative. Only formula-parity quantities are compared.</li>
           <li><strong>B-11, effective width.</strong> The source omits the §5.3.2.1 0.2·l₀ cap; the compression block lies inside the flange, so the comparison is made at the published b_eff.</li>
           <li><strong>B-12, strut angle.</strong> The module chooses θ from the strut check (25.6°); the guide's chart uses cot θ=2.5. Both satisfy §6.2.3 with different steel amounts.</li>
           <li><strong>B-14, modular ratio, compression steel and cover.</strong> α_e=6.1 (E_s/E_cm, §7.3.4) versus the example's α_e=15; the compression bars are not modelled; c is the cover to the longitudinal bars (32 + 8 = 40 mm). The module's w_k is 5.9 % above the published value, within the 10 % tolerance.</li>
-          <li><strong>B-17, spacing and stress caps.</strong> The guide uses three perimeters at 150 mm radial spacing and f_ywd=435 MPa; A_s,tot=674 mm² is a zone total, not a per-perimeter area. EC2 caps s_r at 144.75 mm and f_ywd,eff at 298.25 MPa. The module gives 522 mm² per perimeter at β=1.15 (491 at β=1.12); A_sw,min = 24.5 mm²/leg (Eq 9.11). ρ_l is taken on the top support steel.</li>
+          <li><strong>B-17, spacing and stress caps.</strong> The guide uses three perimeters at 125/250/375 mm — 125 mm spacing in Table 6.7/Fig 6.16, although its prose says 150 mm — and f_ywd=435 MPa; A_s,tot=674 mm² is a zone total, not a per-perimeter area. EC2 caps s_r at 144.75 mm and f_ywd,eff at 298.25 MPa, and the guide's first link at 125 mm = 0.65d exceeds §9.4.3(4)'s d/2; the table's 125 mm spacing complies with the 0.75d cap. The module gives 522 mm² per perimeter at β=1.15 (491 at β=1.12); A_sw,min = 24.5 mm²/leg (Eq 9.11). ρ_l is taken on the top support steel.</li>
           <li><strong>B-18, layered depth and link layout.</strong> The module has one effective depth per direction; the cover is calibrated to reproduce the layered mean d=164. The corrected link layout has six perimeters (82–697 mm); the test asserts it. All published quantities agree within 2 %.</li>
           <li><strong>B-19, source/mapping.</strong> The source is C25/30 with α_cc=1.0; the module mapping is C30/37 with α_cc=0.85. The 472 mm²/m match is a cancellation of the concrete-strength and steel-stress changes, not independent validation.</li>
         <li><strong>B-20, mapping.</strong> The JRC uses d=144 mm and an effective span of 5,775 mm; the module maps to d=150 mm and a 6,000 mm span. The 40.0 vs 40.1 agreement is a mapping coincidence.</li>
-        <li><strong>B-24, source rounding.</strong> The ECP examples round intermediate values; the largest difference is 4.7 % (C90/105, N=10000 kN) and Civion is lower. The engine also deducts displaced concrete at the bars (−1.35 % on N_Rd,max).</li>
+        <li><strong>B-24, source rounding.</strong> At the frozen points the differences are up to 4.7 % (C90/105, N=10000 kN) and Civion is lower (conservative). The 19,000 kN virtual-axis point is +24 % and non-conservative there; it is outside the frozen set. The engine also deducts displaced concrete at the bars (−1.35 % on N_Rd,max).</li>
         </ul>
       </div>
     </section>
@@ -327,7 +329,6 @@
           <li><strong>B-08 — Column shear §6.2.</strong> The held shear examples (ECP 6.4/6.5) are beams without axial force; the column route includes σ_cp. Covered by the shear hand-check tests.</li>
           <li><strong>B-09 — Column crack width §7.3.4.</strong> The held crack-width examples (ECP 7.3 beam, JRC §3.3.2.1 slab) are N=0; the same check is benchmarked for beams through B-14.</li>
           <li><strong>B-13 — Beam deflection §7.4.2.</strong> The held deformation examples verify §7.4.3 by integration; Civion uses the simplified span/depth route.</li>
-          <li><strong>B-21 — Slab crack width §7.3.4.</strong> The JRC example is a 50 mm ribbed-slab topping below the module's 60 mm minimum and outside the solid/flat-slab scope; the same check is benchmarked through B-14.</li>
           <li><strong>B-22 — §7.3.2(2) minimum reinforcement.</strong> The ECP example derives k_c from an uncracked stress distribution, outside the §7.3.2(2) rules the module implements. Covered by the per-part hand checks.</li>
         </ul>
       </div>
@@ -352,7 +353,7 @@
 
         <h3>Not covered yet</h3>
         <ul>
-          <li>UK National Annex; the current routes are CEN and the French NA.</li>
+          <li>UK National Annex; CEN is the current production route. The French NA route is partially implemented (k3/spacing/v_min/imperfection) and covered by internal regression, but its creep route and §7.3.2(2) σ_s = f_yk rule are not implemented and no independent NF benchmark is held.</li>
           <li>Two-way slabs without beams, flat-slab point loads, drops and column heads; one-way shear reinforcement design.</li>
           <li>Cantilevers, 4+ spans, unequal EI and support settlement in continuous mode.</li>
           <li>Calculated deflection (§7.4.3); the simplified §7.4.2 check only.</li>
