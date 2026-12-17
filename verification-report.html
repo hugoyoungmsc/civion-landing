@@ -81,6 +81,7 @@
           <tr><td>S6</td><td>EurocodeApplied, <em>Quality Assurance &amp; Verification</em></td><td>10 Nov 2026</td><td>Supporting evidence and format benchmark only</td></tr>
           <tr><td>S7</td><td><em>Commentary and worked example of a two-span bridge</em> (CBDG)</td><td>—</td><td>Primary UK worked example (interface shear §6.2.5)</td></tr>
           <tr><td>S8</td><td>StruSoft, <em>FEM-Design Verification Examples</em> v1.6 (FEM-Design 19)</td><td>2019</td><td>Independent software result (biaxial N–M–M surface §9.2.7)</td></tr>
+          <tr><td>S9</td><td>StructuralCodes 0.8.0 (fib – International Federation for Structural Concrete), Apache-2.0</td><td>0.8.0, 15 Dec 2026</td><td>Supporting cross-check only (independent implementation)</td></tr>
         </tbody>
       </table>
 
@@ -171,6 +172,16 @@
         </tbody>
       </table>
 
+      <p class="verify-fine"><strong>Supporting cross-check (S9, not a published benchmark):</strong>
+      the N–M–M surface is also compared with StructuralCodes 0.8.0 (fib, open source,
+      Apache-2.0) on 8 sections × 6 axial levels × 24 directions = 1,152 resistance
+      points; agreement is within 0.002 % where the neutral axis lies inside the section
+      (axial levels up to 60 % of the compression capacity). For a section wholly in
+      compression the library holds the extreme fibre at ε_cu2, while EN 1992-1-1
+      Fig. 6.1 interpolates between ε_cu2 and ε_c2 about the hinge point at
+      (1 − ε_c2/ε_cu2)·h — the rule Civion implements — so that regime is excluded
+      from the cross-check and covered by internal hand checks.</p>
+
       <h2>Checks without a published benchmark</h2>
 
       <p class="verify-fine">These checks are implemented and covered by internal hand calculations,
@@ -199,6 +210,7 @@
         <li><strong>B-20, mapping.</strong> The JRC uses d=144 mm and an effective span of 5,775 mm; the module maps to d=150 mm and a 6,000 mm span. The 40.0 vs 40.1 agreement is a mapping coincidence.</li>
         <li><strong>B-24, source rounding.</strong> At the frozen points the differences are up to 4.7 % (C90/105, N=10000 kN) and Civion is lower (conservative). The 19,000 kN virtual-axis point is +24 % and non-conservative there; it is outside the frozen set. The engine also deducts displaced concrete at the bars (−1.35 % on N_Rd,max).</li>
         <li><strong>B-25, bar-concrete deduction.</strong> The published FEM-Design calculation adds the steel on the full concrete area; the module default deducts the displaced concrete at the bars, giving 103.31 kNm (principal) and 81.14 kNm (45°) — 0.76 % and 1.0 % below the source, conservative. The comparison itself uses the same basis as the source (104.08 / 81.95 kNm against 104.1 / 81.96 kNm).</li>
+        <li><strong>S9, StructuralCodes — whole-section compression.</strong> Where the neutral axis leaves the section the library holds the extreme fibre at ε_cu2; EN 1992-1-1 Fig. 6.1 interpolates the extreme-fibre strain between ε_cu2 and ε_c2 about the hinge point at (1 − ε_c2/ε_cu2)·h (Designer's Guide Fig. 5.4; Concise Eurocode 2 Fig. 6.3), the rule Civion implements. The cross-check is therefore limited to neutral axes inside the section; the whole-compression regime is covered by internal hand checks.</li>
       </ul>
 
       <h2>How this report is maintained</h2>

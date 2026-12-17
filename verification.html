@@ -45,7 +45,7 @@
         <div class="verify-stats">
           <div class="verify-stat"><strong>21</strong><span>comparable cases</span></div>
           <div class="verify-stat"><strong>21</strong><span>comparable benchmark cases</span></div>
-          <div class="verify-stat"><strong>8</strong><span>reference sources</span></div>
+          <div class="verify-stat"><strong>9</strong><span>reference sources</span></div>
           <div class="verify-stat"><strong>4</strong><span>checks with a recorded rationale</span></div>
         </div>
         <div class="hero-actions verify-actions">
@@ -83,8 +83,9 @@
         explained in the comment; differences above 10 % require a written justification and
         a statement of which result is conservative. Where the source rounds intermediate
         values, the row carries its own stated tolerance. Comparison is made against the
-        primary sources below; EurocodeApplied is used as a format benchmark only and, where
-        its values are mentioned, as supporting evidence.</p>
+        primary sources below; EurocodeApplied (format benchmark) and StructuralCodes
+        (independent EC2 implementation) are supporting evidence only, never the primary
+        basis for a check.</p>
 
         <p class="verify-fine"><strong>Sign-off convention.</strong> A check listed on this
         page is founder-signed unless it carries a <strong>pending sign-off</strong> marker.
@@ -113,6 +114,7 @@
               <tr><td>S6</td><td>EurocodeApplied, <em>Quality Assurance &amp; Verification</em></td><td>10 Nov 2026</td><td>Supporting evidence and format benchmark only</td></tr>
               <tr><td>S7</td><td><em>Commentary and worked example of a two-span bridge</em> (CBDG)</td><td>—</td><td>Primary UK worked example (interface shear §6.2.5)</td></tr>
               <tr><td>S8</td><td>StruSoft, <em>FEM-Design Verification Examples</em> v1.6 (FEM-Design 19)</td><td>2019</td><td>Independent software result (biaxial N–M–M surface §9.2.7)</td></tr>
+              <tr><td>S9</td><td>StructuralCodes 0.8.0 (fib – International Federation for Structural Concrete), Apache-2.0</td><td>0.8.0, 15 Dec 2026</td><td>Supporting cross-check only (independent implementation)</td></tr>
             </tbody>
           </table>
         </div>
@@ -337,11 +339,24 @@
             </tbody>
           </table>
         </div>
+        <h3>Supporting cross-check — independent implementation</h3>
+        <p>The N–M–M surface is also compared with <strong>StructuralCodes 0.8.0</strong>
+        (fib – International Federation for Structural Concrete; open source, Apache-2.0),
+        a separate EC2 implementation: 8 sections (rectangular, circular, T, hollow box,
+        asymmetric bars and stadium) × 6 axial levels × 24 directions = 1,152 resistance
+        points, agreement within 0.002 %. The cross-check covers the shared
+        EC2-compliant domain — neutral axis inside the section (x ≤ extent, axial levels
+        up to 60 % of the compression capacity). For a section wholly in compression
+        (x &gt; extent) the library holds the extreme fibre at ε_cu2; EN 1992-1-1
+        Figure 6.1 — and the ICE Designer's Guide Fig. 5.4 and Concise Eurocode 2
+        Fig. 6.3 — interpolates the extreme-fibre strain between ε_cu2 and ε_c2 about
+        the hinge point at (1 − ε_c2/ε_cu2)·h, which is the rule Civion implements.
+        That regime is therefore outside the cross-check and is covered by Civion's
+        internal hand checks; it is a limitation of the library, not a difference in
+        the EC2 rule.</p>
         <p class="verify-fine">The full one-case calculation record — inputs, material
         mapping, neutral-axis depths and the 45° slice — is retained for B-25. The
-        surface is also cross-checked against an independent open-source EC2
-        implementation on 1152 points across eight sections; that comparison is
-        supporting evidence, not a published benchmark.</p>
+        cross-check is supporting evidence (CDR Article 7(5)), not a published benchmark.</p>
       </div>
     </section>
 
@@ -367,6 +382,7 @@
         <li><strong>B-20, mapping.</strong> The JRC uses d=144 mm and an effective span of 5,775 mm; the module maps to d=150 mm and a 6,000 mm span. The 40.0 vs 40.1 agreement is a mapping coincidence.</li>
         <li><strong>B-24, source rounding.</strong> At the frozen points the differences are up to 4.7 % (C90/105, N=10000 kN) and Civion is lower (conservative). The 19,000 kN virtual-axis point is +24 % and non-conservative there; it is outside the frozen set. The engine also deducts displaced concrete at the bars (−1.35 % on N_Rd,max).</li>
         <li><strong>B-25, bar-concrete deduction.</strong> The published FEM-Design calculation adds the steel on the full concrete area; the module default deducts the displaced concrete at the bars, giving 103.31 kNm (principal) and 81.14 kNm (45°) — 0.76 % and 1.0 % below the source, conservative. The comparison itself uses the same basis as the source (104.08 / 81.95 kNm against 104.1 / 81.96 kNm).</li>
+        <li><strong>S9, StructuralCodes — whole-section compression.</strong> Where the neutral axis leaves the section the library holds the extreme fibre at ε_cu2; EN 1992-1-1 Fig. 6.1 interpolates the extreme-fibre strain between ε_cu2 and ε_c2 about the hinge point at (1 − ε_c2/ε_cu2)·h (Designer's Guide Fig. 5.4; Concise Eurocode 2 Fig. 6.3), the rule Civion implements. The cross-check is therefore limited to neutral axes inside the section; the whole-compression regime is covered by internal hand checks.</li>
         </ul>
       </div>
     </section>
