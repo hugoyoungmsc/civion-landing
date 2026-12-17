@@ -34,7 +34,7 @@
   <main id="main" class="legal-wrap wrap">
     <article class="legal-card legal">
       <h1>Verification report — published comparisons</h1>
-      <p class="legal-updated">Last updated: 7 December 2026</p>
+      <p class="legal-updated">Last updated: 17 December 2026</p>
 
       <p>For an engineer, the first question about a design tool is whether it produces the
       correct result. This report answers it the way EurocodeApplied's quality-assurance
@@ -43,7 +43,7 @@
       listed on the <a href="verification.html">verification page</a> are the scope; this
       page records the comparisons behind them.</p>
 
-      <p><a class="btn btn-accent" href="verification-report.pdf" download>Download the detailed PDF report — 19 worked examples, full procedures</a></p>
+      <p><a class="btn btn-accent" href="verification-report.pdf" download>Download the detailed PDF report — 21 worked examples, full procedures</a></p>
 
       <h2>Method and acceptance criteria</h2>
 
@@ -80,6 +80,7 @@
           <tr><td>S5</td><td>European Concrete Platform, <em>Commentary and Worked Examples to EN 1992-1-1</em> (ed. J.-P. Jacobs)</td><td>May 2008, rev A 31-03-2017</td><td>Primary European worked examples</td></tr>
           <tr><td>S6</td><td>EurocodeApplied, <em>Quality Assurance &amp; Verification</em></td><td>10 Nov 2026</td><td>Supporting evidence and format benchmark only</td></tr>
           <tr><td>S7</td><td><em>Commentary and worked example of a two-span bridge</em> (CBDG)</td><td>—</td><td>Primary UK worked example (interface shear §6.2.5)</td></tr>
+          <tr><td>S8</td><td>StruSoft, <em>FEM-Design Verification Examples</em> v1.6 (FEM-Design 19)</td><td>2019</td><td>Independent software result (biaxial N–M–M surface §9.2.7)</td></tr>
         </tbody>
       </table>
 
@@ -93,11 +94,13 @@
           <tr><td>EC2 Column Designer</td><td>9 (5 column + 3 shared + detailing)</td><td>Creep, cover, mandrel</td><td>3 (shear, crack width, minimum reinforcement)</td></tr>
           <tr><td>EC2 Beam Designer</td><td>9 (4 beam + 3 shared + interface shear + detailing)</td><td>Creep, cover, mandrel</td><td>2 (deflection, minimum reinforcement)</td></tr>
           <tr><td>EC2 Slab Designer</td><td>10 (6 slab + 3 shared + detailing)</td><td>Creep, cover, mandrel</td><td>1 (minimum reinforcement)</td></tr>
+          <tr><td>Section N-M-M Analysis</td><td>1 (biaxial N–M–M surface §5.8.9(4))</td><td>—</td><td>—</td></tr>
         </tbody>
       </table>
 
-      <p class="verify-fine">20 comparable cases (3 shared calculator cases used by every designer),
-      covering the published comparison quantities in the register. Four checks have no comparable published case in
+      <p class="verify-fine">21 comparable cases (3 shared calculator cases used by every designer
+      and 1 biaxial N–M–M surface case for the Section N-M-M Analysis), covering the published
+      comparison quantities in the register. Four checks have no comparable published case in
       the held sources; they are listed at the end with their rationale.</p>
 
       <h2>EC2 Column Designer</h2>
@@ -157,6 +160,17 @@
         </tbody>
       </table>
 
+      <h2>Section N-M-M Analysis</h2>
+
+      <table class="verify-table">
+        <thead>
+          <tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Source / case</th><th scope="col">Published</th><th scope="col">Civion</th><th scope="col">Difference</th><th scope="col">Status / comment</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>B-25</td><td>Biaxial N–M–M surface §5.8.9(4)</td><td>FEM-Design 19 Ex 9.2.7</td><td>300×300, C20/30, 4φ20, N=500 kN: M_Rd=104.1 kNm about each principal axis; 45° resultant 81.96 kNm (57.95 per axis)</td><td>104.08 kNm; 81.95 kNm (57.95)</td><td>−0.02 %; −0.01 %</td><td>K — the source adds the steel on the full concrete area; the module default deducts the displaced concrete at the bars (−0.76 % / −1.0 %, conservative)</td></tr>
+        </tbody>
+      </table>
+
       <h2>Checks without a published benchmark</h2>
 
       <p class="verify-fine">These checks are implemented and covered by internal hand calculations,
@@ -184,6 +198,7 @@
         <li><strong>B-19, source/mapping.</strong> The source is C25/30 with α_cc=1.0; the module mapping is C30/37 with α_cc=0.85. The 472 mm²/m match is a cancellation of the concrete-strength and steel-stress changes, not independent validation.</li>
         <li><strong>B-20, mapping.</strong> The JRC uses d=144 mm and an effective span of 5,775 mm; the module maps to d=150 mm and a 6,000 mm span. The 40.0 vs 40.1 agreement is a mapping coincidence.</li>
         <li><strong>B-24, source rounding.</strong> At the frozen points the differences are up to 4.7 % (C90/105, N=10000 kN) and Civion is lower (conservative). The 19,000 kN virtual-axis point is +24 % and non-conservative there; it is outside the frozen set. The engine also deducts displaced concrete at the bars (−1.35 % on N_Rd,max).</li>
+        <li><strong>B-25, bar-concrete deduction.</strong> The published FEM-Design calculation adds the steel on the full concrete area; the module default deducts the displaced concrete at the bars, giving 103.31 kNm (principal) and 81.14 kNm (45°) — 0.76 % and 1.0 % below the source, conservative. The comparison itself uses the same basis as the source (104.08 / 81.95 kNm against 104.1 / 81.96 kNm).</li>
       </ul>
 
       <h2>How this report is maintained</h2>

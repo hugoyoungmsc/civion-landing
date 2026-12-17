@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Verification report — Civion</title>
   <!-- Canonical source: ../Civion/docs/verification/*.md — update both in the same change. -->
-  <meta name="description" content="Civion verification report: 20 published comparison cases against the JRC, ICE Designers' Guide and European Concrete Platform worked examples, with every difference explained, plus the checks without a comparable published case.">
+  <meta name="description" content="Civion verification report: 21 published comparison cases against the JRC, ICE Designers' Guide and European Concrete Platform worked examples, with every difference explained, plus the checks without a comparable published case.">
   <link rel="canonical" href="https://civion.cloud/verification.html">
   <meta name="theme-color" content="#0d2137">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -40,12 +40,12 @@
           <p class="lede">For each EC2 check, a value published by an independent authority,
           the Civion value, the difference, and a comment wherever the methods differ. This
           page is the full report; the print-friendly version is
-          <a href="verification-report.html">here</a>. Last updated: 7 December 2026.</p>
+          <a href="verification-report.html">here</a>. Last updated: 17 December 2026.</p>
         </div>
         <div class="verify-stats">
-          <div class="verify-stat"><strong>20</strong><span>comparable cases</span></div>
-          <div class="verify-stat"><strong>20</strong><span>comparable benchmark cases</span></div>
-          <div class="verify-stat"><strong>7</strong><span>reference sources</span></div>
+          <div class="verify-stat"><strong>21</strong><span>comparable cases</span></div>
+          <div class="verify-stat"><strong>21</strong><span>comparable benchmark cases</span></div>
+          <div class="verify-stat"><strong>8</strong><span>reference sources</span></div>
           <div class="verify-stat"><strong>4</strong><span>checks with a recorded rationale</span></div>
         </div>
         <div class="hero-actions verify-actions">
@@ -112,6 +112,7 @@
               <tr><td>S5</td><td>European Concrete Platform, <em>Commentary and Worked Examples to EN 1992-1-1</em> (ed. J.-P. Jacobs)</td><td>May 2008, rev A 31-03-2017</td><td>Primary European worked examples</td></tr>
               <tr><td>S6</td><td>EurocodeApplied, <em>Quality Assurance &amp; Verification</em></td><td>10 Nov 2026</td><td>Supporting evidence and format benchmark only</td></tr>
               <tr><td>S7</td><td><em>Commentary and worked example of a two-span bridge</em> (CBDG)</td><td>—</td><td>Primary UK worked example (interface shear §6.2.5)</td></tr>
+              <tr><td>S8</td><td>StruSoft, <em>FEM-Design Verification Examples</em> v1.6 (FEM-Design 19)</td><td>2019</td><td>Independent software result (biaxial N–M–M surface §9.2.7)</td></tr>
             </tbody>
           </table>
         </div>
@@ -291,6 +292,59 @@
       </div>
     </section>
 
+    <section class="section section-white" id="section-nmm">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Verification · Section N-M-M Analysis</p>
+          <h2>Section N-M-M Analysis</h2>
+          <p class="lede">1 comparable case (the biaxial N–M–M surface, §5.8.9(4)) and
+          21 automated tests. The module's other checks are covered by internal hand checks
+          and an independent numerical cross-check. The same engine serves the column
+          designer's accurate §5.8.9(4) route.</p>
+        </div>
+
+        <h3>Checks covered</h3>
+        <div class="table-scroll">
+          <table class="verify-table">
+            <thead>
+              <tr><th scope="col">Check</th><th scope="col">Clause</th><th scope="col">Method</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Section properties</td><td>—</td><td>Green's-theorem boundary integrals over straight and circular-arc loops: area, centroid, I_y, I_z, I_yz, principal moments, extents, perimeter</td></tr>
+              <tr><td>N–M–M resistance surface</td><td>3.1.7(3), 5.8.9(4)</td><td>Strain compatibility over the EC2 concrete laws and elastic–plastic steel; M–M curve per axial level and direction</td></tr>
+              <tr><td>Biaxial utilisation</td><td>5.8.9(4)</td><td>Radial intersection of the demand direction with the M–M curve at N; status flags for an incomplete curve and for a demand outside the resistance domain</td></tr>
+              <tr><td>Control points, axial-load points, P–M slice</td><td>3.1.7(3), 5.8.9(4)</td><td>Max compression, zero steel stress, half yield, balanced, pure bending, pure tension; N–M table; P–M capacity slice at a demand direction</td></tr>
+              <tr><td>Slenderness — nominal curvature</td><td>5.8.8</td><td>λ, λ_lim Eq (5.13N), M0e Eq (5.32), imperfection §5.2(7), K_r, K_φ, 1/r Eq (5.34), e2, M2, §6.1(4) and §5.8.2(6)</td></tr>
+              <tr><td>Slenderness — nominal stiffness</td><td>5.8.7</td><td>EI Eq (5.21) with the §5.8.7.2 factors; N_B; β = π²/c0; magnification Eq (5.28); 10 % rule</td></tr>
+              <tr><td>Effective length</td><td>5.8.3.2</td><td>Manual k, or k from the framing beams (Eq 5.15 / 5.16)</td></tr>
+              <tr><td>Design search</td><td>9.5.2, 8.2(2), 9.5.3(1)</td><td>Rectangular and circular section search: A_s,min, A_s,max, clear spacing, bar and link diameters</td></tr>
+              <tr><td>Lap-splice guidance (advisory)</td><td>8.7.3</td><td>Bar-stress zone and tension lap length per action; compression laps are outside the scope</td></tr>
+              <tr><td>Service loads and EN 1990 combinations</td><td>EN 1990</td><td>D, L, W, S with ULS combinations (6.10 or 6.10a/b) and factored actions</td></tr>
+              <tr><td>Import / export, history and reports</td><td>—</td><td>Model JSON, text datasets, DXF, Midas MCT (section data only); PDF and Excel reports; history</td></tr>
+              <tr><td>Model validation</td><td>9.5.2</td><td>Geometry and reinforcement warnings: loop and bar checks, reinforcement ratio 0.002–0.04·A_c</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Published comparisons</h3>
+        <div class="table-scroll">
+          <table class="verify-table">
+            <thead>
+              <tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Source / case</th><th scope="col">Published</th><th scope="col">Civion</th><th scope="col">Difference</th><th scope="col">Status / comment</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>B-25</td><td>Biaxial N–M–M surface §5.8.9(4)</td><td>FEM-Design 19 Ex 9.2.7</td><td>300×300, C20/30, 4φ20, N=500 kN: M_Rd=104.1 kNm about each principal axis; 45° resultant 81.96 kNm (57.95 per axis)</td><td>104.08 kNm; 81.95 kNm (57.95)</td><td>−0.02 %; −0.01 %</td><td>K — the source adds the steel on the full concrete area; the module default deducts the displaced concrete at the bars (−0.76 % / −1.0 %, conservative)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="verify-fine">The full one-case calculation record — inputs, material
+        mapping, neutral-axis depths and the 45° slice — is retained for B-25. The
+        surface is also cross-checked against an independent open-source EC2
+        implementation on 1152 points across eight sections; that comparison is
+        supporting evidence, not a published benchmark.</p>
+      </div>
+    </section>
+
     <section class="section section-white" id="deviations">
       <div class="wrap">
         <div class="section-head">
@@ -312,6 +366,7 @@
           <li><strong>B-19, source/mapping.</strong> The source is C25/30 with α_cc=1.0; the module mapping is C30/37 with α_cc=0.85. The 472 mm²/m match is a cancellation of the concrete-strength and steel-stress changes, not independent validation.</li>
         <li><strong>B-20, mapping.</strong> The JRC uses d=144 mm and an effective span of 5,775 mm; the module maps to d=150 mm and a 6,000 mm span. The 40.0 vs 40.1 agreement is a mapping coincidence.</li>
         <li><strong>B-24, source rounding.</strong> At the frozen points the differences are up to 4.7 % (C90/105, N=10000 kN) and Civion is lower (conservative). The 19,000 kN virtual-axis point is +24 % and non-conservative there; it is outside the frozen set. The engine also deducts displaced concrete at the bars (−1.35 % on N_Rd,max).</li>
+        <li><strong>B-25, bar-concrete deduction.</strong> The published FEM-Design calculation adds the steel on the full concrete area; the module default deducts the displaced concrete at the bars, giving 103.31 kNm (principal) and 81.14 kNm (45°) — 0.76 % and 1.0 % below the source, conservative. The comparison itself uses the same basis as the source (104.08 / 81.95 kNm against 104.1 / 81.96 kNm).</li>
         </ul>
       </div>
     </section>
@@ -363,6 +418,7 @@
           <li>The beam cannot represent independent bar groups in both a flange and a web for the separate §7.3.2(2) parts; one tension bar group per face.</li>
           <li>Torsion, footings, walls, fire and seismic design.</li>
           <li>Nominal-stiffness second-order analysis; the column uses nominal curvature.</li>
+          <li>Section N-M-M Analysis: boundary edges are straight segments or circular arcs only (general conics or splines must be approximated); the check is radial on the M–M curve at N; design search covers regular rectangles and circles; Midas import is section data only (no member forces).</li>
         </ul>
 
         <p>Every result must still be independently verified by a qualified engineer for the
