@@ -172,6 +172,15 @@
         </tbody>
       </table>
 
+        <figure class="verify-figure">
+          <img src="assets/verification-nmm-b25.svg" width="940" height="500" loading="lazy"
+               alt="M–N interaction chart for the 300 × 300 column of FEM-Design 9.2.7: the Civion principal-axis and 45° curves with the published 104.1 kNm and 81.96 kNm values marked at N = 500 kN.">
+          <figcaption><strong>B-25 — the published points sit on the Civion curve.</strong> Lines are
+          Civion's M–N interaction curves for the 300 × 300 column (principal axis, θ = 0°, and the 45°
+          direction resultant); the markers are the FEM-Design 9.2.7 published values at N = 500 kN —
+          104.1 kNm principal against 104.08 kNm, and 81.96 kNm at 45° against 81.95 kNm.</figcaption>
+        </figure>
+
       <p class="verify-fine"><strong>Supporting cross-check (S9, not a published benchmark):</strong>
       the N–M–M surface is also compared with StructuralCodes 0.8.0 (fib, open source,
       Apache-2.0) on 8 sections × 6 axial levels × 24 directions = 1,152 resistance
@@ -181,6 +190,16 @@
       Fig. 6.1 interpolates between ε_cu2 and ε_c2 about the hinge point at
       (1 − ε_c2/ε_cu2)·h — the rule Civion implements — so that regime is excluded
       from the cross-check and covered by internal hand checks.</p>
+
+        <figure class="verify-figure">
+          <img src="assets/verification-nmm-s9.svg" width="980" height="712" loading="lazy"
+               alt="Eight M–M interaction curve panels, one per section: the Civion curves at six axial levels with the StructuralCodes 0.8.0 reference points lying on them.">
+          <figcaption><strong>S9 — the whole surface, not one point.</strong> Each panel is one section;
+          the lines are Civion's M–M curves at the six axial levels and the dots are the StructuralCodes
+          0.8.0 reference points (24 directions per curve). All 1,152 reference points lie on the Civion
+          curves; the greatest difference is 0.002 %.</figcaption>
+        </figure>
+
 
       <h2>Checks without a published benchmark</h2>
 
